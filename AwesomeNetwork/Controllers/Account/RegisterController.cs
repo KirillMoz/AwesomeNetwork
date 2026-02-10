@@ -45,6 +45,7 @@ namespace AwesomeNetwork.Controllers.Account
 
         [Route("Register")]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (ModelState.IsValid)

@@ -47,7 +47,7 @@ namespace AwesomeNetwork
 
 
             services
-                .AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connection))
+                .AddDbContext<ApplicationDbContext>(options => options.UseSqlite(connection))
                 .AddUnitOfWork()
                     .AddCustomRepository<Message, MessageRepository>()
                 .AddIdentity<User, IdentityRole>(opts => {
@@ -56,6 +56,7 @@ namespace AwesomeNetwork
                     opts.Password.RequireLowercase = false; 
                     opts.Password.RequireUppercase = false; 
                     opts.Password.RequireDigit = false;
+                    opts.SignIn.RequireConfirmedAccount = false;
                 })
                     .AddEntityFrameworkStores<ApplicationDbContext>();
 
@@ -69,7 +70,7 @@ namespace AwesomeNetwork
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
-                app.UseDatabaseErrorPage();
+                app.UseMigrationsEndPoint();
             }
             else
             {
@@ -94,7 +95,7 @@ namespace AwesomeNetwork
 
             app.UseEndpoints(endpoints =>
             {
-                // определение маршрутов
+                // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
                 endpoints.MapControllerRoute(
                     name: "default",
                     pattern: "{controller=Home}/{action=Index}/{id?}");

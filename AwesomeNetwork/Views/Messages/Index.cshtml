@@ -1,0 +1,34 @@
+@model IEnumerable<AwesomeNetwork.ViewModels.Messages.MessageViewModel>
+
+@{
+    ViewData["Title"] = "Входящие сообщения";
+}
+
+<div class="container mt-4">
+    <h2>Входящие сообщения</h2>
+
+    <div class="mb-3">
+        <a asp-controller="Friends" asp-action="Index" class="btn btn-secondary">К друзьям</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">На главную</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">У вас пока нет сообщений</div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var msg in Model)
+            {
+                <a asp-action="FromUser" asp-route-userId="@msg.SenderId" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">@msg.SenderName</h6>
+                        <small class="text-muted">@msg.SentAt.ToString("dd.MM.yyyy HH:mm")</small>
+                    </div>
+                    <p class="mb-1">@msg.Text</p>
+                </a>
+            }
+        </div>
+    }
+</div>

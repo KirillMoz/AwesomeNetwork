@@ -1,0 +1,52 @@
+@model IEnumerable<AwesomeNetwork.ViewModels.Account.UserSearchViewModel>
+
+@{
+    ViewData["Title"] = "Мои друзья";
+}
+
+<div class="container mt-4">
+    <h2>Мои друзья</h2>
+
+    <div class="mb-3">
+        <a asp-action="Search" class="btn btn-primary">Найти друзей</a>
+        <a asp-controller="Messages" asp-action="Index" class="btn btn-info">Сообщения</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">На главную</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            У вас пока нет друзей. <a asp-action="Search">Найдите друзей</a>!
+        </div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var user in Model)
+            {
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>@user.FirstName @user.LastName</strong>
+                        <span class="text-muted">(@user.UserName)</span>
+                    </div>
+                    <div>
+                        <a asp-controller="Messages" asp-action="Send" asp-route-recipientId="@user.Id" class="btn btn-sm btn-primary">Написать</a>
+                        <form asp-action="Remove" asp-route-id="@user.Id" method="post" style="display: inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

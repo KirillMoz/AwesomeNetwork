@@ -17,6 +17,9 @@ namespace AwesomeNetwork
                 .ForMember(x => x.Email, opt => opt.MapFrom(c => c.EmailReg))
                 .ForMember(x => x.UserName, opt => opt.MapFrom(c => c.Login));
             CreateMap<LoginViewModel, User>();
+            CreateMap<User, UserEditViewModel>();
+            CreateMap<UserEditViewModel, User>()
+                .ForMember(x => x.Id, opt => opt.Ignore());
         }
     }
 }

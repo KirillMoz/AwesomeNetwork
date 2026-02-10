@@ -1,0 +1,53 @@
+@model IEnumerable<AwesomeNetwork.ViewModels.Account.UserSearchViewModel>
+
+@{
+    ViewData["Title"] = "Поиск друзей";
+}
+
+<div class="container mt-4">
+    <h2>Поиск друзей</h2>
+
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="query" class="form-control" placeholder="Введите имя или фамилию" value="@Context.Request.Query["query"]" />
+            <button type="submit" class="btn btn-primary">Искать</button>
+        </div>
+    </form>
+
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-secondary">Мои друзья</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        @if (!string.IsNullOrEmpty(Context.Request.Query["query"]))
+        {
+            <div class="alert alert-warning">Пользователи не найдены</div>
+        }
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var user in Model)
+            {
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>@user.FirstName @user.LastName</strong>
+                        <span class="text-muted">(@user.UserName)</span>
+                    </div>
+                    @if (user.IsFriend)
+                    {
+                        <span class="badge bg-success">Уже в друзьях</span>
+                    }
+                    else
+                    {
+                        <form asp-action="Add" asp-route-id="@user.Id" method="post" style="display: inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-primary">Добавить</button>
+                        </form>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
